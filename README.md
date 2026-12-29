@@ -57,6 +57,15 @@ cargo run --locked --release
 
 Rebuilding shaders or using another driver/compiler creates a new build that needs its own qualification. The qualified executable SHA-256 is recorded in `SOURCE_MANIFEST.json`; a fresh rebuild is not assumed byte-identical.
 
+## Optional CPU solver
+
+[Cortex](CORTEX.md) is a separate offline command for arithmetic, logic, dates, unit conversions, text, integer arrays and simulated paths. It returns `pass` for unmatched requests. The feature is off by default and does not change the server.
+
+```sh
+cargo build --locked --release --no-default-features --features cortex --bin irontimber-cortex
+printf '%s\n' 'Convert 8.5 inches to cm' | target/release/irontimber-cortex --expanded
+```
+
 ## Run
 
 Obtain the existing model and compatible MTP head separately from the publisher. Set these variables to your own files:

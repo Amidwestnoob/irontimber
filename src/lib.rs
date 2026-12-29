@@ -1,3 +1,5 @@
+#[cfg(feature = "cortex")]
+pub mod cortex;
 pub mod gguf;
 pub mod quant;
 pub mod hadamard;
