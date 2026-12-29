@@ -1,8 +1,12 @@
 # Public-source verification
 
+## Optional Cortex feature
+
+See [Cortex tests](CORTEX.md#tests) for the CPU-only suite and CLI checks. The current source manifest includes the optional module, CLI, tests and feature wiring. The stored executable hash and hardware qualification below refer to the earlier inference build, not a Cortex build.
+
 ## 2026-11-13 MTP catch-up update
 
-`src/vk/mod.rs` and `src/vk/catchup_tests.rs` are byte-identical to the accepted W9100 implementation. All other exported production source and shader bytes retain their baseline identities. `SOURCE_MANIFEST.json` records the current source and the stored qualified executable; a fresh host rebuild is not assumed binary-identical.
+`src/vk/mod.rs` and `src/vk/catchup_tests.rs` are byte-identical to the accepted W9100 implementation. All other exported production source and shader bytes retain their baseline identities. [The manifest for that revision](https://github.com/Amidwestnoob/irontimber/blob/60129f346bd9645207aa8ebcd84f5cfef264f0f5/SOURCE_MANIFEST.json) records its source and the stored qualified executable; a fresh host rebuild is not assumed binary-identical.
 
 Fresh public-source verification with Rust 1.98.1: release binaries built, all test targets compiled, and **19 model-free CPU tests passed**, zero failures or ignored tests. Gitleaks and a private-path/key-header byte scan passed with no findings. Two pre-existing compiler warnings were retained without unrelated source changes. These commands were used:
 

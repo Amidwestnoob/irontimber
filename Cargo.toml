@@ -5,7 +5,13 @@ edition = "2021"
 description = "All-Rust inference for Ternary-Bonsai-2-27B (qwen35, PQ2_0/PTQ1_0) on a FirePro W9100 via Vulkan (ash)"
 publish = false
 
+[[bin]]
+name = "irontimber-cortex"
+path = "src/bin/irontimber-cortex.rs"
+required-features = ["cortex"]
+
 [features]
+cortex = []
 default = ["vulkan"]
 vulkan = ["dep:ash"]
 

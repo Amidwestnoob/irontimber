@@ -1,7 +1,7 @@
 {
-  "snapshot": "C10 + 2026-11-13 MTP catch-up correction",
+  "snapshot": "C10 + 2026-11-13 MTP catch-up correction + optional offline Cortex",
   "qualified_binary_sha256": "d11e67f98dbc0bb081c55f8d3324f98df225b7c9d7b87292c9ba8c6dd5ffa0c5",
-  "scope": "Reviewed exported production source, shaders, dependency locks and tests. The two updated Rust files match the qualified 2026-11-13 implementation; all other listed bytes retain baseline public identities. Public documentation/metadata are separate. Private deployment controls, raw logs and model weights are not exported. Fresh public builds are not assumed binary-identical to the qualified executable.",
+  "scope": "Current exported source, shaders, dependency locks and tests. Cortex adds a separate optional solver, CLI and tests, with feature wiring in Cargo.toml and src/lib.rs. The qualified executable and update records below are historical inference references, not a qualification of this build. Documentation and metadata are separate.",
   "files": [
     {
       "path": "src/model.rs",
@@ -30,7 +30,7 @@
     },
     {
       "path": "src/lib.rs",
-      "sha256": "c4762f5077351eb90eb36d0b92e18667d78b758e387d958edfce4653a13dd958",
+      "sha256": "98ba51811aab8c21b42a7f244133daeb91585baa050d01aea54d48f930d096fe",
       "executable": false
     },
     {
@@ -1030,7 +1030,7 @@
     },
     {
       "path": "Cargo.toml",
-      "sha256": "af26da28b72c1d6c913934b2c958f3c092ca297c96d3def5dd4f0447be45dd6a",
+      "sha256": "5620e51edbbc55a4be6c40001394c1c43e4e2c020020d5f0132a10f2601479f9",
       "executable": false
     },
     {
@@ -1056,6 +1056,71 @@
     {
       "path": "src/vk/catchup_tests.rs",
       "sha256": "80ea4a2907a5cac4b223ca4bc727f61ff2eed829e602d51a10d19c820ee417e5",
+      "executable": false
+    },
+    {
+      "path": "src/bin/irontimber-cortex.rs",
+      "sha256": "6f7d80473c0edda0172b78a3cdd974b9d2270b7344a21e997a35d0ff8cd73479",
+      "executable": false
+    },
+    {
+      "path": "src/cortex.rs",
+      "sha256": "98f58e7008ec49939935e714eca0c201f022c2e3e21f3e911d349c6847428d17",
+      "executable": false
+    },
+    {
+      "path": "src/cortex/expanded.rs",
+      "sha256": "79986e0f6e5f7435e26a6261af033fb2126aabb2bc65f0628d4d72d1e8d62e78",
+      "executable": false
+    },
+    {
+      "path": "src/cortex/expanded/calendar.rs",
+      "sha256": "876e1c2b4a5fa857129a641498bebc334f9330726fdfa095886b35b3548aa4f6",
+      "executable": false
+    },
+    {
+      "path": "src/cortex/expanded/grid.rs",
+      "sha256": "810fc0974e3d568cdb4b1b6aba477e3941e18463cc1bd8708f83cf2c9a33af4a",
+      "executable": false
+    },
+    {
+      "path": "src/cortex/expanded/numbers.rs",
+      "sha256": "51105858b0af3026c06ab59dc9c031756752e8e2f3bbac976e64dbd7330082ac",
+      "executable": false
+    },
+    {
+      "path": "src/cortex/expanded/numbers/units.rs",
+      "sha256": "91d5d4432d54f0b6e5a06fe48aeb722dd3015061cfbc54c986fe6ea8ec731c3e",
+      "executable": false
+    },
+    {
+      "path": "src/cortex/expanded/tests.rs",
+      "sha256": "659b473e50a5431098927ef48994a533f01fccf4a873d5657ff5a00cac6b1d56",
+      "executable": false
+    },
+    {
+      "path": "src/cortex/expanded/transform.rs",
+      "sha256": "921882b0b51dbeff843428dca6ce2a55aa20c85011da88374b2e469cd32c29ea",
+      "executable": false
+    },
+    {
+      "path": "src/cortex/language.rs",
+      "sha256": "ad9825664dd6ceab089e82f44599081453cea2866e596d6d664834683643cedf",
+      "executable": false
+    },
+    {
+      "path": "src/cortex/language/grid.rs",
+      "sha256": "96f3dae3fd563181274a11885feefefa65d8a869253a6c04d0a15e87836070b0",
+      "executable": false
+    },
+    {
+      "path": "src/cortex/language/tests.rs",
+      "sha256": "a11766605d073ac79c547711ac16f27e4cca202ec877d81f8ffe8c7074979e91",
+      "executable": false
+    },
+    {
+      "path": "tests/cortex_cli.rs",
+      "sha256": "f480af2a6b954d7d826ed1edc95e77d69741d5f71e0d78d4cdea0408687a2eb8",
       "executable": false
     }
   ],
