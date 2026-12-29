@@ -29,7 +29,9 @@ fn unit(s: &str) -> Option<(Dimension, i128, &'static str)> {
         "kg" | "kilogram" | "kilograms" => (Mass, 1000000000, "kg"),
         "lb" | "pound" | "pounds" => (Mass, 453592370, "lb"),
         "s" | "second" | "seconds" => (Duration, 1, "s"),
-        "min" | "minute" | "minutes" => (Duration, 60, "min"),
+        // Unlike the full names, the three-letter symbol must retain its case.
+        "min" if s == "min" => (Duration, 60, "min"),
+        "minute" | "minutes" => (Duration, 60, "min"),
         "h" | "hr" | "hour" | "hours" => (Duration, 3600, "h"),
         "mL" | "ml" | "milliliter" | "milliliters" | "millilitre" | "millilitres" => {
             (Volume, 1, "mL")
