@@ -107,6 +107,22 @@ fn distinct_amounts_and_totals() {
 }
 
 #[test]
+fn minute_symbol_case() {
+    for bad in ["miN", "mIn", "mIN", "Min", "MiN", "MIn", "MIN"] {
+        assert!(route_expanded(&format!("Convert 1 {bad} to s")).is_none());
+        assert!(route_expanded(&format!("Convert 60 s to {bad}")).is_none());
+    }
+    for name in ["min", "Minute", "MINUTES"] {
+        let q = format!("Convert 1 {name} to s");
+        assert_eq!(route_expanded(&q).unwrap()["answer"], "60 s");
+    }
+    assert_eq!(
+        route_expanded("Convert 60 s to min").unwrap()["answer"],
+        "1 min"
+    );
+}
+
+#[test]
 fn authority() {
     for p in [
         "/cortex logic true or false",
